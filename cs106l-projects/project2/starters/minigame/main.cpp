@@ -12,6 +12,7 @@
  */
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Window/Keyboard.hpp>
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Mini Game");
@@ -29,6 +30,8 @@ int main() {
     // 玩家的移动速度都保持一致。
     sf::Clock clock;
 
+    bool green = false;
+
     while (window.isOpen()) {
         // ---- 1. 处理事件 ------------------------------------------------
         // 事件是“单次触发”的操作：例如按下某个键、关闭窗口、点击鼠标等。
@@ -40,7 +43,10 @@ int main() {
                 if (key->scancode == sf::Keyboard::Scancode::Escape) {
                     window.close();
                 }
-
+                else if (key->scancode == sf::Keyboard::Scancode::Space) {
+                    green = !green;
+                    player.setFillColor(green ? sf::Color(100, 250, 50) : sf::Color::Cyan);
+                }
                 // TODO 2：当按下空格键（Space）时，将玩家的填充颜色改为另一种颜色。
                 //   完成标准：按下空格键后圆形的颜色明显发生变化。
             }
@@ -58,7 +64,12 @@ int main() {
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
             player.move({speed * dt, 0.f});
         }
-
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)){
+            player.move({0.f,-speed * dt});
+        }
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)){
+            player.move({0.f,speed * dt});
+        }
         // TODO 1：按住上方向键时让玩家向上移动，按住下方向键时向下移动。
         // （提示：在 SFML 中 y 轴朝下，因此向上移动对应负的 y 值。）
         //   完成标准：按住上/下方向键时圆形平滑地向上/向下移动。
